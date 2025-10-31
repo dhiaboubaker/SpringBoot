@@ -1,0 +1,17 @@
+# Configuration du Discovery Server
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false   # Ne pas s’enregistrer lui-même
+    fetch-registry: false         # Ne pas récupérer le registre
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+
+# Lier au Config Server
+spring:
+  config:
+    import: optional:configserver:http://localhost:8888
